@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Terra Dashboard</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: Arial;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Terra Dashboard 🚀</h1>
+
+<p>Temp: <span id="temperature"></span></p>
+<p>Humidity: <span id="humidity"></span></p>
+<p>Pressure: <span id="pressure"></span></p>
+<p>Voltage: <span id="voltage"></span></p>
+
+<script>
+async function getData() {
+  const res = await fetch('/api/data');
+  const data = await res.json();
+
+  document.getElementById('temperature').textContent = data.temperature;
+  document.getElementById('humidity').textContent = data.humidity;
+  document.getElementById('pressure').textContent = data.pressure;
+  document.getElementById('voltage').textContent = data.voltage;
+}
+
+
+getData();
+
+
+setInterval(getData, 1000);
+</script>
+
+</body>
+</html>
